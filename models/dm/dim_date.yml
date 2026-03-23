@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Date dimension table including calendar, fiscal, and week/month level attributes"
+    columns:
+      - name: dim_date_key
+        description: "Surrogate key generated from calendar_date"
+        tests:
+          - unique
+          - not_null
+
+      - name: calendar_date
+        description: "The actual calendar date"
+        tests:
+          - unique
+          - not_null
+
+      - name: prev_day
+        description: "Yes if the date is yesterday"
+      - name: next_day
+        description: "Yes if the date is tomorrow"
+
+      - name: day_in_week
+        description: "Three-letter name of the day (e.g., MON)"
+      - name: day_in_week_no
+        description: "Day of the week as a number (1=Monday)"
+      - name: week_no
+        description: "Week number in the year"
+
+      - name: month_no
+        description: "Month number (1-12)"
+      - name: month_name
+        description: "Three-letter month name (e.g., JAN)"
+      - name: day_in_month
+        description: "Day number within the month"
+
+      - name: year_month_no
+        description: "Concatenated year and month as number (YYYYMM)"
+      - name: day_in_year
+        description: "Day number within the year"
+      - name: year
+        description: "Year of the date"
+
+      - name: week_start
+        description: "Start date of the week (Monday)"
+      - name: week_end
+        description: "End date of the week (Sunday)"
+
+      - name: is_weekday
+        description: "Yes if the date is a weekday"
+      - name: is_weekend
+        description: "Yes if the date is a weekend"
+
+      - name: month_start
+        description: "Start of the calendar month"
+      - name: month_end
+        description: "End of the calendar month"
+
+      - name: fiscal_period
+        description: "Fiscal period number (1-12)"
+      - name: fiscal_year
+        description: "Fiscal year based on calendar month"
+
+      - name: db_last_updated
+        description: "Timestamp when the row was last loaded into the table"

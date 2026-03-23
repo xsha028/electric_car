@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: date_10 
+    description: >
+      table before Date dimension table starting from 1950-01-01 for approximately 80 years (29220 days),
+      with calendar, week, month, and fiscal year attributes.
+    columns:
+      - name: calendar_date
+        description: The actual calendar date.
+        tests:
+          - not_null
+          - unique
+
+      - name: prev_day
+        description: Whether the date is the day before the current date.
+
+      - name: next_day
+        description: Whether the date is the day after the current date.
+
+      - name: day_in_week
+        description: Three-letter abbreviation for day of the week (e.g., MON, TUE).
+
+      - name: day_in_week_no
+        description: Integer representing the day of the week (1=Sunday, 7=Saturday in Snowflake).
+
+      - name: week_no
+        description: ISO week number.
+
+      - name: month_no
+        description: Numeric month (1-12).
+
+      - name: month_name
+        description: Three-letter abbreviation of the month name.
+
+      - name: day_in_month
+        description: Day of the month (1-31).
+
+      - name: year_month_no
+        description: Concatenated year and month in YYYYMM format.
+
+      - name: day_in_year
+        description: Day number within the year (1-366).
+
+      - name: year
+        description: Calendar year.
+
+      - name: week_start
+        description: The Monday of the week for the given date.
+
+      - name: week_end
+        description: The Sunday of the week for the given date.
+
+      - name: is_weekday
+        description: Whether the date falls on a weekday (Mon–Fri).
+
+      - name: is_weekend
+        description: Whether the date falls on a weekend (Sat–Sun).
+
+      - name: month_start
+        description: First day of the month for the given date.
+
+      - name: month_end
+        description: Last day of the month for the given date.
+
+      - name: fiscal_period
+        description: Fiscal month number based on a fiscal year starting in April.
+
+      - name: fiscal_year
+        description: Fiscal year (e.g., if calendar month is Apr-Dec, fiscal year is next year).

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: electric_motor_vehicle_20
+    description: >
+      Stage table that counts the number of electric motor vehicles registered in each TLA
+      per year and month, based on the vehicle's first New Zealand registration date.
+      Also calculates EV energy demand and charging sessions needed based on assumptions.
+    columns:
+      - name: tla
+        description: Territorial Local Authority code where the vehicle is registered.
+        tests:
+          - not_null
+
+      - name: year
+        description: Calendar year of the vehicle count.
+        tests:
+          - not_null
+
+      - name: month
+        description: Calendar month (numeric) of the vehicle count.
+        tests:
+          - not_null
+
+      - name: vehicle_count
+        description: Count of distinct electric motor vehicles active in the given TLA and month.
+
+      - name: avg_battery_capacity_kwh
+        description: Average battery capacity in kWh, using power_rating if available or default 60 kWh.
+
+      - name: avg_daily_km
+        description: Assumed average daily distance driven per EV (km).
+        tests:
+          - accepted_values:
+              values: [40]
+
+      - name: kwh_per_km
+        description: Assumed energy consumption per km (kWh/km).
+        tests:
+          - accepted_values:
+              values: [0.15]
+
+      - name: public_charging_ratio
+        description: Proportion of charging done in pu

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: fact_ev_supply_demand
+    description: >
+      Fact table combining supply and demand for EV public charging, 
+      joined with `dim_month` to provide a surrogate key for monthly grain.
+    columns:
+      - name: dim_month_key
+        description: "Surrogate key from dim_month representing year and month"
+        tests:
+          - not_null
+
+      - name: year
+        description: "Year of the record"
+        tests:
+          - not_null
+
+      - name: month
+        description: "Month number (1-12)"
+        tests:
+          - not_null
+
+      - name: city_district
+        description: "Regional area or TLA where charging and demand is recorded"
+        tests:
+          - not_null
+
+      - name: charging_station_supply_kwh
+        description: "Estimated public charging supply in kWh from charging stations"
+
+      - name: charging_station_supply_session
+        description: "Estimated number of maximum sessions supported by all available connectors"
+
+      - name: ev_demand_kwh
+        description: "Estimated monthly EV public charging demand in kWh"
+
+      - name: ev_demand_session
+        description: "Estimated number of public charging sessions needed by EVs"
+
+      - name: db_last_updated
+        description: "Timestamp of when the fact table was last updated"

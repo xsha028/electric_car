@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fact_charging_station_distance
+    description: >
+      Fact table containing pairwise distances between charging stations. 
+      Each record represents a directional relationship from one station to another, 
+      including associated dimension keys and distance metrics.
+
+    columns:
+      - name: dim_charging_station_key_from
+        description: >
+          Surrogate key for the originating charging station, referencing the dim_charging_station dimension.
+        tests:
+          - not_null
+
+      - name: dim_charging_station_key_to
+        description: >
+          Surrogate key for the destination charging station, referencing the dim_charging_station dimension.
+        tests:
+          - not_null
+
+      - name: station_id_from
+        description: >
+          Business identifier for the originating charging station.
+        tests:
+          - not_null
+
+      - name: station_id_to
+        description: >
+          Business identifier for the destination charging station.
+        tests:
+          - not_null
+
+      - name: distance_km
+        description: >
+          Distance in kilometers between the originating and destination charging stations.
+        tests:
+          - not_null
+
+      - name: db_last_updated
+        description: >
+          Timestamp indicating the last time this fact record was updated in the data warehouse.
+        tests:
+          - not_null

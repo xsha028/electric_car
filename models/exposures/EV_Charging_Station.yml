@@ -1,0 +1,17 @@
+version: 2
+
+exposures:
+  - name: EV_Charging_Station
+    type: dashboard
+    url: https://app.powerbi.com/groups/f2066105-83fe-4ea3-a0a6-0cf367b87852/reports/0807fc07-3ade-4a0c-be27-3375aa4efc03
+
+    owner:
+      name: Owen Shang
+      email: Owen.Shang@gallagher.com
+
+    depends_on:
+      - ref('dim_charging_station')
+      - ref('dim_electric_vehicles')
+      - ref('fact_charging_station_distance')
+      - ref('fact_charging_station_placement')
+      - ref('fact_ev_supply_demand')

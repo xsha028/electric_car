@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: fact_charging_station_placement
+    description: >
+      Fact table evaluating whether each EV charging station is placed too far or too close to the nearest station, 
+      based on its city district and a dynamic threshold logic.
+
+    columns:
+      - name: dim_charging_station_key
+        description: Foreign key reference to the dimension table for charging stations.
+
+      - name: station_id
+        description: Original station identifier (station_id_from).
+
+      - name: city_district
+        description: City district or area where the charging station is located.
+
+      - name: nearest_station_distance_km
+        description: Distance in kilometers to the nearest charging station from the same city district.
+
+      - name: median_km
+        description: Median of all nearest station distances, used to benchmark spacing.
+
+      - name: area_type
+        description: Area classification as 'URBAN' or 'NON_URBAN', determined by the city_district value.
+
+      - name: placement_check
+        description: Placement evaluation result. Values include 'Too Close', 'Too Far', or 'OK'.
+
+      - name: db_last_updated
+        description: Timestamp for when this record was last updated.

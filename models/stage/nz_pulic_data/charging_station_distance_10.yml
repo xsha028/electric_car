@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: charging_station_distance_10
+    description: "Distance matrix between pairs of EV charging stations"
+    columns:
+      - name: station_id_from
+        description: "The originating station ID"
+        tests:
+          - not_null
+
+      - name: station_id_to
+        description: "The destination station ID"
+        tests:
+          - not_null
+
+      - name: distance_km
+        description: "Driving distance between the two stations in kilometers"
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - station_id_from
+            - station_id_to

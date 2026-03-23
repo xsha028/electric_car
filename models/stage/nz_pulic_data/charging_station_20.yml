@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: charging_station_20
+    description: >
+      Aggregated monthly charging station capacity metrics at the city_district level.
+      This model estimates monthly energy supply and max charging session capacity
+      based on active connectors and their average output capacity.
+
+    columns:
+      - name: year
+        description: Year of the aggregation period.
+        tests:
+          - not_null
+
+      - name: month
+        description: Month number (1–12) of the aggregation period.
+        tests:
+          - not_null
+
+      - name: city_district
+        description: City district where charging stations are located.
+        tests:
+          - not_null
+
+      - name: cumulative_station_count
+        description: Total number of charging stations active as of the given month in the city district.
+
+      - name: cumulative_operative_connector_count
+        description: Total number of operative connectors as of the given month in the city district.
+
+      - name: total_estimated_kw_capacity
+        description: Sum of estimated capacity (in kW) of all operative connectors in the city district.
+
+      - name: monthly_energy_kwh
+        description: >
+          Total monthly energy capacity (in kWh), calculated as:
+          operative_connector_count × avg_kw_for_operative × 12 hrs/day × 30 days.
+
+      - name: monthly_max_sessions
+        description: >
+          Estimated max number of 20kWh sessions per month, based on available capacity.
+          Formula: monthly_energy_kwh / 20.
+
+      - name: db_last_updated
+        description: Timestamp when the model was last updated.
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - year
+            - month
+            - city_district
+
+    meta:
+      aggregation_level: city_district
+      logic_summary: >
+        Aggregation is based on monthly expansion of charging station data from the date of first operation
+        using assumptions:
+        - 12 hours of usage per connector per day
+        - 30-day months
+        - 20kWh per standard charging session

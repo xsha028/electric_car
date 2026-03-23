@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: charging_station_electric_car_supply_demand_10
+    description: >
+      Combines monthly electric vehicle public charging demand from `electric_motor_vehicle_20` 
+      with supply capacity from `charging_station_20`, at the year-month-city_district (TLA) level.
+    columns:
+      - name: year
+        description: "Year of the measurement"
+        tests:
+          - not_null
+      - name: month
+        description: "Month of the measurement"
+        tests:
+          - not_null
+      - name: city_district
+        description: "TLA or regional city district"
+        tests:
+          - not_null
+
+      - name: monthly_energy_kwh
+        description: "Monthly charging energy capacity (kWh) of the charging stations"
+      - name: monthly_max_sessions
+        description: "Estimated maximum number of sessions supported by all charging connectors per month"
+      - name: monthly_ev_demand_kwh_public
+        description: "Estimated monthly energy demand (kWh) for public charging of electric vehicles"
+      - name: monthly_sessions_needed
+        description: "Estimated number of public charging sessions needed by registered EVs"

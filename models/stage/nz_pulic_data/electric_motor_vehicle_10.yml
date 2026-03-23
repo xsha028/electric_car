@@ -1,0 +1,11 @@
+version: 2
+
+models:
+    - name: electric_motor_vehicle_10
+      description: "Start point of eletric motor vehicle data model"
+      columns:
+          - name: OBJECTID
+            description: "The primary key for this table"
+            tests:
+                - unique
+                - not_null

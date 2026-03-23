@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_month
+    description: "Month dimension derived from the dim_date table, containing month-level attributes."
+    columns:
+      - name: month_start
+        description: "Start date of the calendar month"
+        tests:
+          - not_null
+
+      - name: month_end
+        description: "End date of the calendar month"
+        tests:
+          - not_null
+
+      - name: month_no
+        description: "Month number (1-12)"
+        tests:
+          - not_null
+
+      - name: month_name
+        description: "Three-letter month name abbreviation (e.g., JAN)"
+        tests:
+          - not_null
+
+      - name: year_month_no
+        description: "Concatenated year and month as integer in YYYYMM format"
+        tests:
+          - not_null
+          - unique
+
+      - name: year
+        description: "Year of the month"
+        tests:
+          - not_null
+
+      - name: fiscal_year
+        description: "Fiscal year corresponding to the month"
+
+      - name: fiscal_period
+        description: "Fiscal period (month) number"
+
+      - name: db_last_updated
+        description: "Timestamp when the row was last updated"

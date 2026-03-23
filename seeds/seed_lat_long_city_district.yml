@@ -1,0 +1,8 @@
+seeds:
+  - name: seed_lat_long_city_district
+    description: A mapping long and lat to nz city district
+    columns:
+      - name: STATION_ID
+        tests:
+          - unique
+          - not_null

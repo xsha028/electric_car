@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: charging_station_distance_20
+    description: >
+      Aggregated charging station distance analysis that determines whether each EV charging station
+      is logically placed based on distance to its nearest neighbor. Classification is based on whether 
+      the station is located in an urban or non-urban area, and compared against the median nearest distance.
+
+      Placement classification logic:
+      - If the station is in an URBAN area (city name contains 'CITY' or is 'AUCKLAND'):
+          - It is considered "Too Close" if the nearest distance < 0.3 km
+          - It is considered "Too Far" if the nearest distance > 1.2 × median_km
+      - If the station is in a NON_URBAN area:
+          - It is considered "Too Close" if the nearest distance < 1.0 km
+          - It is considered "Too Far" if the nearest distance > 1.5 × median_km
+      - Otherwise, the placement is considered acceptable ("OK")
+
+    columns:
+      - name: station_id_from
+        description: "The ID of the originating charging station"
+        tests:
+          - not_null
+
+      - name: city_district_from
+        description: "City or district of the originating station"
+
+      - name: nearest_station_distance_km
+        description: >
+          Distance to the nearest other charging station (in kilometers).
+          Used to determine whether the station placement is too close, too far, or acceptable.
+        tests:
+          - not_null
+
+      - name: median_km
+        description: >
+          Median value of all nearest-station distances across New Zealand. 
+          Serves as a baseline reference for identifying abnormal spacing.
+          Threshold multipliers vary based on urban/rural classification.
+
+      - name: area_type
+        description: >
+          Categorization of the area as 'URBAN' (if city_district contains 'CITY' or is 'AUCKLAND') 
+          or 'NON_URBAN' otherwise. This affects how distance thresholds are interpreted.
+
+      - name: placement_check
+        description: >
+          Placement classification for the originating station based on business logic.
+          
+          - "Too Close": Stations placed too close to another (depends on area_type).
+          - "Too Far": Stations that are too isolated (depends on area_type).
+          - "OK": Acceptable placement based on spatial and area-type logic.
+          
+          Logic:
+          - URBAN: Too Close < 0.3 km, Too Far > 1.2 × median_km
+          - NON_URBAN: Too Close < 1.0 km, Too Far > 1.5 × median_km
+        tests:
+          - accepted_values:
+              values: ['Too Close', 'Too Far', 'OK']

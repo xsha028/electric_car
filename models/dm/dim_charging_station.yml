@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: dim_charging_station
+    description: "Dimension table for electric vehicle charging stations in New Zealand."
+    columns:
+      - name: dim_charging_station_key
+        description: "Surrogate key generated from station_id."
+        tests:
+          - unique
+          - not_null
+          
+      - name: station_id
+        description: "Original OBJECTID of the station from the source data."
+
+      - name: station_name
+        description: "Name of the charging station."
+
+      - name: station_address
+        description: "Address of the charging station."
+
+      - name: latitude
+        description: "Latitude coordinate of the station location."
+
+      - name: longitude
+        description: "Longitude coordinate of the station location."
+
+      - name: operator
+        description: "The organization responsible for operating the station."
+
+      - name: owner
+        description: "The entity that owns the charging station."
+
+      - name: car_park_count
+        description: "Number of car parks available at the station."
+
+      - name: connectors
+        description: "Comma-separated list of connector types available at the station."
+
+      - name: current_type
+        description: "Type of electrical current supported (AC, DC, etc.)."
+
+      - name: first_operational_date
+        description: "The date the station first became operational."
+
+      - name: has_carpark_cost
+        description: "Boolean indicating if there is a cost for parking."
+
+      - name: has_charging_cost
+        description: "Boolean indicating if there is a cost for charging."
+
+      - name: has_tourist_attraction
+        description: "Boolean indicating proximity to a tourist attraction."
+
+      - name: is_24_hours
+        description: "Boolean indicating if the station operates 24/7."
+
+      - name: max_time_limit
+        description: "The maximum time allowed for using the station."
+
+      - name: connector_count
+        description: "Total number of connectors available at the station."
+
+      - name: global_id
+        description: "Global ID from the source dataset."
+      
+      - name: city_district
+        description: "City district for that station."
+
+      - name: avg_kw_for_operative
+        description: "Average kW for operative connectors at the station."
+
+      - name: operative_connector_count
+        description: "Number of operative connectors at the station."
+
+      - name: db_last_updated
+        description: "Timestamp of the last update in the DB."

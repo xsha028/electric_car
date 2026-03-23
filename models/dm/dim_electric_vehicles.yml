@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_electric_vehicles
+    description: "Dimension table for electric motor vehicles including make, model, and origin details."
+
+    columns:
+      - name: dim_electric_vehicles_key
+        description: "Surrogate key generated from make, model, submodel, mvma_model_code, and original_country."
+        tests:
+          - unique
+          - not_null
+
+      - name: make
+        description: "Vehicle make"
+
+      - name: model
+        description: "Vehicle model"
+
+      - name: submodel
+        description: "Vehicle submodel"
+
+      - name: mvma_model_code
+        description: "MVMA model code"
+
+      - name: original_country
+        description: "Country of origin for the vehicle"
+
+      - name: transmission_type
+        description: "Transmission type of the vehicle"
+
+      - name: db_last_updated
+        description: "Global ID from the source dataset."
